@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Apartment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Apartment Rental</div>
+        <h2>System Login</h2>
+        <p class="subtitle">Sign in to manage apartments and visits.</p>
+
+        <div id="formMessage" class="msg" role="alert" hidden></div>
+
+        <form name="loginForm" action="LoginServlet" method="POST" onsubmit="return validateLogin()" novalidate>
+            <div class="form-group">
+                <label for="role">Select Role</label>
+                <select name="role" id="role">
+                    <option value="ADMIN">Admin</option>
+                    <option value="OWNER">Owner</option>
+                    <option value="TENANT">Tenant</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" autocomplete="username">
+                <p class="field-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="pw-wrap">
+                    <input type="password" name="password" id="password" autocomplete="current-password">
+                    <button type="button" class="pw-toggle" data-toggle-password="password">Show</button>
+                </div>
+                <p class="field-error" role="alert"></p>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <a href="register.html"><button type="button" class="btn btn-secondary">New User? Register Here</button></a>
+    </div>
+</body>
+</html>

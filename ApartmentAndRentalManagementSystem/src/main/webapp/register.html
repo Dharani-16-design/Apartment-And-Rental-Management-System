@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - Apartment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Apartment Rental</div>
+        <h2>Create Account</h2>
+        <p class="subtitle">It takes a minute. You can log in right after.</p>
+
+        <div id="formMessage" class="msg" role="alert" hidden></div>
+
+        <form name="regForm" action="RegisterServlet" method="POST" onsubmit="return validateRegistration()" novalidate>
+            <div class="form-group">
+                <label for="role">Register As</label>
+                <select name="role" id="role">
+                    <option value="OWNER">Owner</option>
+                    <option value="TENANT">Tenant</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" autocomplete="username">
+                <p class="field-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="pw-wrap">
+                    <input type="password" name="password" id="password" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" data-toggle-password="password">Show</button>
+                </div>
+                <p class="field-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" autocomplete="email">
+                <p class="field-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="phone-row">
+                    <select name="countryCode" id="countryCode" aria-label="Country code">
+                        <option value="+91" selected>+91 India</option>
+                        <option value="+1">+1 USA / Canada</option>
+                        <option value="+44">+44 United Kingdom</option>
+                        <option value="+971">+971 UAE</option>
+                        <option value="+966">+966 Saudi Arabia</option>
+                        <option value="+974">+974 Qatar</option>
+                        <option value="+61">+61 Australia</option>
+                        <option value="+65">+65 Singapore</option>
+                        <option value="+60">+60 Malaysia</option>
+                        <option value="+49">+49 Germany</option>
+                        <option value="+33">+33 France</option>
+                        <option value="+81">+81 Japan</option>
+                        <option value="+86">+86 China</option>
+                        <option value="+92">+92 Pakistan</option>
+                        <option value="+880">+880 Bangladesh</option>
+                        <option value="+94">+94 Sri Lanka</option>
+                        <option value="+977">+977 Nepal</option>
+                        <option value="+27">+27 South Africa</option>
+                        <option value="+55">+55 Brazil</option>
+                        <option value="+7">+7 Russia</option>
+                    </select>
+                    <input type="tel" name="phone" id="phone" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="tel-national">
+                </div>
+                <p class="hint">Exactly 10 digits, without the country code.</p>
+                <p class="field-error" role="alert"></p>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <a href="login.html"><button type="button" class="btn btn-secondary">Back to Login</button></a>
+    </div>
+</body>
+</html>
